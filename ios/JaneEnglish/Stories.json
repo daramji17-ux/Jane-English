@@ -1,0 +1,818 @@
+[
+  {
+    "id": "aesop_02",
+    "title": "The Tortoise and the Hare",
+    "koreanTitle": "토끼와 거북이",
+    "sentences": [
+      {
+        "idx": 1,
+        "text": "A hare was very fast.",
+        "ko": "토끼는 아주 빨랐어요."
+      },
+      {
+        "idx": 2,
+        "text": "A tortoise was very slow.",
+        "ko": "거북이는 아주 느렸어요."
+      },
+      {
+        "idx": 3,
+        "text": "The hare laughed at the tortoise.",
+        "ko": "토끼는 거북이를 비웃었어요."
+      },
+      {
+        "idx": 4,
+        "text": "The tortoise felt calm.",
+        "ko": "거북이는 차분했어요."
+      },
+      {
+        "idx": 5,
+        "text": "The hare said, \"Let us race.\"",
+        "ko": "토끼가 말했어요. \"경주하자.\""
+      },
+      {
+        "idx": 6,
+        "text": "The race started in the morning.",
+        "ko": "경주는 아침에 시작했어요."
+      },
+      {
+        "idx": 7,
+        "text": "The hare ran very fast.",
+        "ko": "토끼는 아주 빠르게 달렸어요."
+      },
+      {
+        "idx": 8,
+        "text": "Soon, he was far ahead.",
+        "ko": "곧 그는 멀리 앞서 있었어요."
+      },
+      {
+        "idx": 9,
+        "text": "The hare felt sleepy.",
+        "ko": "토끼는 졸리기 시작했어요."
+      },
+      {
+        "idx": 10,
+        "text": "He stopped and fell asleep.",
+        "ko": "그는 멈춰서 잠이 들었어요."
+      },
+      {
+        "idx": 11,
+        "text": "The tortoise walked slowly.",
+        "ko": "거북이는 천천히 걸었어요."
+      },
+      {
+        "idx": 12,
+        "text": "He did not stop.",
+        "ko": "그는 멈추지 않았어요."
+      },
+      {
+        "idx": 13,
+        "text": "The tortoise reached the goal.",
+        "ko": "거북이는 결승점에 도착했어요."
+      },
+      {
+        "idx": 14,
+        "text": "Slow and steady wins the race.",
+        "ko": "천천히 꾸준하면 결국 이겨요."
+      }
+    ],
+    "artIndex": 0
+  },
+  {
+    "id": "aesop_03",
+    "title": "The Lion and the Mouse",
+    "koreanTitle": "사자와 생쥐",
+    "sentences": [
+      {
+        "idx": 1,
+        "text": "A lion was sleeping.",
+        "ko": "사자는 자고 있었어요."
+      },
+      {
+        "idx": 2,
+        "text": "A small mouse ran over him.",
+        "ko": "작은 쥐가 사자 위를 달렸어요."
+      },
+      {
+        "idx": 3,
+        "text": "The lion woke up.",
+        "ko": "사자는 깨어났어요."
+      },
+      {
+        "idx": 4,
+        "text": "He caught the mouse.",
+        "ko": "사자는 쥐를 붙잡았어요."
+      },
+      {
+        "idx": 5,
+        "text": "The mouse said, \"Please let me go.\"",
+        "ko": "쥐가 말했어요. \"제발 살려주세요.\""
+      },
+      {
+        "idx": 6,
+        "text": "The lion laughed.",
+        "ko": "사자는 웃었어요."
+      },
+      {
+        "idx": 7,
+        "text": "He let the mouse go.",
+        "ko": "그는 쥐를 놓아주었어요."
+      },
+      {
+        "idx": 8,
+        "text": "Later, the lion was trapped.",
+        "ko": "나중에 사자는 덫에 걸렸어요."
+      },
+      {
+        "idx": 9,
+        "text": "The mouse came back.",
+        "ko": "쥐가 다시 왔어요."
+      },
+      {
+        "idx": 10,
+        "text": "The mouse bit the rope.",
+        "ko": "쥐는 밧줄을 갉았어요."
+      },
+      {
+        "idx": 11,
+        "text": "The lion was free.",
+        "ko": "사자는 자유로워졌어요."
+      },
+      {
+        "idx": 12,
+        "text": "Kindness is never wasted.",
+        "ko": "친절은 절대 헛되지 않아요."
+      }
+    ],
+    "artIndex": 1
+  },
+  {
+    "id": "aesop_04",
+    "title": "The Hungry Lizard",
+    "koreanTitle": "배고픈 도마뱀",
+    "sentences": [
+      {
+        "idx": 1,
+        "text": "A small lizard is hungry.",
+        "ko": "작은 도마뱀이 배가 고파요."
+      },
+      {
+        "idx": 2,
+        "text": "He sees a small cricket.",
+        "ko": "그는 작은 귀뚜라미를 봐요."
+      },
+      {
+        "idx": 3,
+        "text": "The cricket is on a rock.",
+        "ko": "그 귀뚜라미는 바위 위에 있어요."
+      },
+      {
+        "idx": 4,
+        "text": "The lizard walks slowly.",
+        "ko": "도마뱀은 천천히 걸어가요."
+      },
+      {
+        "idx": 5,
+        "text": "He opens his mouth.",
+        "ko": "그는 입을 벌려요."
+      },
+      {
+        "idx": 6,
+        "text": "The cricket moves fast.",
+        "ko": "그 귀뚜라미는 빨리 움직여요."
+      },
+      {
+        "idx": 7,
+        "text": "The lizard runs fast.",
+        "ko": "도마뱀은 빨리 달려요."
+      },
+      {
+        "idx": 8,
+        "text": "He jumps on the rock.",
+        "ko": "그는 바위 위로 점프해요."
+      },
+      {
+        "idx": 9,
+        "text": "The cricket stops moving.",
+        "ko": "그 귀뚜라미는 움직임을 멈춰요."
+      },
+      {
+        "idx": 10,
+        "text": "Now the lizard eats the cricket.",
+        "ko": "이제 도마뱀은 귀뚜라미를 먹어요."
+      }
+    ],
+    "artIndex": 2
+  },
+  {
+    "id": "aesop_05",
+    "title": "The North Wind and the Sun",
+    "koreanTitle": "북풍과 태양",
+    "sentences": [
+      {
+        "idx": 1,
+        "text": "The wind and the sun had a fight.",
+        "ko": "바람과 해가 다퉜어요."
+      },
+      {
+        "idx": 2,
+        "text": "They saw a man with a coat.",
+        "ko": "그들은 외투를 입은 사람을 봤어요."
+      },
+      {
+        "idx": 3,
+        "text": "\"Who can take off his coat?\"",
+        "ko": "\"누가 외투를 벗길 수 있을까?\""
+      },
+      {
+        "idx": 4,
+        "text": "The wind tried first.",
+        "ko": "바람이 먼저 시도했어요."
+      },
+      {
+        "idx": 5,
+        "text": "He blew very hard.",
+        "ko": "그는 아주 세게 불었어요."
+      },
+      {
+        "idx": 6,
+        "text": "The man held his coat tight.",
+        "ko": "그 사람은 외투를 꽉 잡았어요."
+      },
+      {
+        "idx": 7,
+        "text": "The wind blew harder.",
+        "ko": "바람은 더 세게 불었어요."
+      },
+      {
+        "idx": 8,
+        "text": "The man pulled his coat closer.",
+        "ko": "그 사람은 외투를 더 꽉 여몄어요."
+      },
+      {
+        "idx": 9,
+        "text": "Then the sun came out.",
+        "ko": "그러자 해가 나왔어요."
+      },
+      {
+        "idx": 10,
+        "text": "The sun shone warmly.",
+        "ko": "해는 따뜻하게 비췄어요."
+      },
+      {
+        "idx": 11,
+        "text": "The man took off his coat.",
+        "ko": "그 사람은 외투를 벗었어요."
+      },
+      {
+        "idx": 12,
+        "text": "Kindness is stronger than force.",
+        "ko": "친절은 힘보다 강해요."
+      }
+    ],
+    "artIndex": 3
+  },
+  {
+    "id": "aesop_06",
+    "title": "The Crow and the Pitcher",
+    "koreanTitle": "까마귀와 물병",
+    "sentences": [
+      {
+        "idx": 1,
+        "text": "A crow was very thirsty.",
+        "ko": "까마귀가 매우 목말랐어요."
+      },
+      {
+        "idx": 2,
+        "text": "He looked for water everywhere.",
+        "ko": "그는 사방에서 물을 찾았어요."
+      },
+      {
+        "idx": 3,
+        "text": "He found a tall pitcher.",
+        "ko": "그는 키 큰 물병을 찾았어요."
+      },
+      {
+        "idx": 4,
+        "text": "There was a little water inside.",
+        "ko": "안에 물이 조금 있었어요."
+      },
+      {
+        "idx": 5,
+        "text": "His beak could not reach it.",
+        "ko": "그의 부리가 물에 닿지 않았어요."
+      },
+      {
+        "idx": 6,
+        "text": "He thought for a moment.",
+        "ko": "그는 잠시 생각했어요."
+      },
+      {
+        "idx": 7,
+        "text": "He saw small stones nearby.",
+        "ko": "그는 근처에서 작은 돌을 봤어요."
+      },
+      {
+        "idx": 8,
+        "text": "He dropped a stone in the pitcher.",
+        "ko": "그는 돌을 물병에 떨어뜨렸어요."
+      },
+      {
+        "idx": 9,
+        "text": "The water went up a little.",
+        "ko": "물이 조금 올라왔어요."
+      },
+      {
+        "idx": 10,
+        "text": "He dropped many more stones.",
+        "ko": "그는 돌을 더 많이 떨어뜨렸어요."
+      },
+      {
+        "idx": 11,
+        "text": "The water reached the top.",
+        "ko": "물이 맨 위까지 올라왔어요."
+      },
+      {
+        "idx": 12,
+        "text": "A clever mind solves big problems.",
+        "ko": "지혜로운 마음은 큰 문제도 해결해요."
+      }
+    ],
+    "artIndex": 4
+  },
+  {
+    "id": "aesop_07",
+    "title": "The Wolf in Sheep's Clothing",
+    "koreanTitle": "양의 탈을 쓴 늑대",
+    "sentences": [
+      {
+        "idx": 1,
+        "text": "A wolf was always hungry.",
+        "ko": "늑대는 늘 배가 고팠어요."
+      },
+      {
+        "idx": 2,
+        "text": "He wanted to eat the sheep.",
+        "ko": "그는 양을 먹고 싶었어요."
+      },
+      {
+        "idx": 3,
+        "text": "But the shepherd watched closely.",
+        "ko": "하지만 양치기가 잘 지켜봤어요."
+      },
+      {
+        "idx": 4,
+        "text": "One day, he found a sheep's coat.",
+        "ko": "어느 날, 그는 양의 가죽을 찾았어요."
+      },
+      {
+        "idx": 5,
+        "text": "He put the coat on himself.",
+        "ko": "그는 그 가죽을 입었어요."
+      },
+      {
+        "idx": 6,
+        "text": "He looked just like a sheep.",
+        "ko": "그는 꼭 양처럼 보였어요."
+      },
+      {
+        "idx": 7,
+        "text": "He walked into the sheep group.",
+        "ko": "그는 양 무리 속으로 걸어갔어요."
+      },
+      {
+        "idx": 8,
+        "text": "No one knew he was a wolf.",
+        "ko": "아무도 그가 늑대인지 몰랐어요."
+      },
+      {
+        "idx": 9,
+        "text": "That night, the shepherd came.",
+        "ko": "그날 밤, 양치기가 왔어요."
+      },
+      {
+        "idx": 10,
+        "text": "He wanted meat for dinner.",
+        "ko": "그는 저녁으로 고기를 원했어요."
+      },
+      {
+        "idx": 11,
+        "text": "He picked the wolf by mistake.",
+        "ko": "그는 실수로 늑대를 골랐어요."
+      },
+      {
+        "idx": 12,
+        "text": "A lie can hurt the liar.",
+        "ko": "거짓말은 거짓말한 사람을 다치게 해요."
+      }
+    ],
+    "artIndex": 5
+  },
+  {
+    "id": "aesop_08",
+    "title": "The Bundle of Sticks",
+    "koreanTitle": "나뭇가지 묶음",
+    "sentences": [
+      {
+        "idx": 1,
+        "text": "An old father had three sons.",
+        "ko": "한 늙은 아버지에게 아들 셋이 있었어요."
+      },
+      {
+        "idx": 2,
+        "text": "The sons always fought.",
+        "ko": "아들들은 늘 싸웠어요."
+      },
+      {
+        "idx": 3,
+        "text": "The father was very sad.",
+        "ko": "아버지는 매우 슬펐어요."
+      },
+      {
+        "idx": 4,
+        "text": "He called his sons one day.",
+        "ko": "어느 날 그는 아들들을 불렀어요."
+      },
+      {
+        "idx": 5,
+        "text": "He showed them a bundle of sticks.",
+        "ko": "그는 막대기 묶음을 보여줬어요."
+      },
+      {
+        "idx": 6,
+        "text": "\"Try to break this,\" he said.",
+        "ko": "\"이것을 부러뜨려 봐라,\" 하고 말했어요."
+      },
+      {
+        "idx": 7,
+        "text": "Each son tried hard.",
+        "ko": "각 아들이 열심히 시도했어요."
+      },
+      {
+        "idx": 8,
+        "text": "No one could break it.",
+        "ko": "아무도 부러뜨릴 수 없었어요."
+      },
+      {
+        "idx": 9,
+        "text": "The father untied the bundle.",
+        "ko": "아버지는 묶음을 풀었어요."
+      },
+      {
+        "idx": 10,
+        "text": "He gave one stick to each son.",
+        "ko": "그는 아들들에게 막대기를 하나씩 줬어요."
+      },
+      {
+        "idx": 11,
+        "text": "They broke the sticks easily.",
+        "ko": "그들은 쉽게 막대기를 부러뜨렸어요."
+      },
+      {
+        "idx": 12,
+        "text": "Together we are strong.",
+        "ko": "함께하면 우리는 강해요."
+      }
+    ],
+    "artIndex": 6
+  },
+  {
+    "id": "ant-dove",
+    "title": "The Ant and the Dove",
+    "koreanTitle": "개미와 비둘기",
+    "sentences": [
+      {
+        "idx": 1,
+        "text": "An ant walks by a river.",
+        "ko": "개미 한 마리가 강가를 걸어요."
+      },
+      {
+        "idx": 2,
+        "text": "The ant slips into the water.",
+        "ko": "개미가 물에 빠져요."
+      },
+      {
+        "idx": 3,
+        "text": "A dove sees the ant.",
+        "ko": "비둘기가 개미를 봐요."
+      },
+      {
+        "idx": 4,
+        "text": "She drops a leaf into the river.",
+        "ko": "비둘기가 강에 나뭇잎을 떨어뜨려요."
+      },
+      {
+        "idx": 5,
+        "text": "The ant climbs onto the leaf.",
+        "ko": "개미가 나뭇잎 위로 올라가요."
+      },
+      {
+        "idx": 6,
+        "text": "The leaf carries him to land.",
+        "ko": "나뭇잎이 개미를 땅으로 데려다줘요."
+      },
+      {
+        "idx": 7,
+        "text": "Later, a man comes with a net.",
+        "ko": "나중에 한 남자가 그물을 들고 와요."
+      },
+      {
+        "idx": 8,
+        "text": "He wants to catch the dove.",
+        "ko": "그는 비둘기를 잡고 싶어 해요."
+      },
+      {
+        "idx": 9,
+        "text": "The ant bites his foot.",
+        "ko": "개미가 그의 발을 물어요."
+      },
+      {
+        "idx": 10,
+        "text": "The man drops the net.",
+        "ko": "남자가 그물을 떨어뜨려요."
+      },
+      {
+        "idx": 11,
+        "text": "The dove flies away safely.",
+        "ko": "비둘기가 안전하게 날아가요."
+      },
+      {
+        "idx": 12,
+        "text": "Even a small friend can help.",
+        "ko": "작은 친구도 도움을 줄 수 있어요."
+      }
+    ],
+    "artIndex": 7
+  },
+  {
+    "id": "fox-grapes",
+    "title": "The Fox and the Grapes",
+    "koreanTitle": "여우와 포도",
+    "sentences": [
+      {
+        "idx": 1,
+        "text": "A fox walks through a garden.",
+        "ko": "여우가 정원을 걸어요."
+      },
+      {
+        "idx": 2,
+        "text": "He sees some purple grapes.",
+        "ko": "여우는 보라색 포도를 봐요."
+      },
+      {
+        "idx": 3,
+        "text": "The grapes look sweet.",
+        "ko": "포도가 달콤해 보여요."
+      },
+      {
+        "idx": 4,
+        "text": "He wants to eat them.",
+        "ko": "여우는 포도를 먹고 싶어 해요."
+      },
+      {
+        "idx": 5,
+        "text": "He jumps as high as he can.",
+        "ko": "여우는 최대한 높이 뛰어요."
+      },
+      {
+        "idx": 6,
+        "text": "But the grapes are too high.",
+        "ko": "하지만 포도가 너무 높은 곳에 있어요."
+      },
+      {
+        "idx": 7,
+        "text": "He tries again and again.",
+        "ko": "여우는 계속해서 다시 시도해요."
+      },
+      {
+        "idx": 8,
+        "text": "He still cannot reach them.",
+        "ko": "그래도 포도에 닿지 않아요."
+      },
+      {
+        "idx": 9,
+        "text": "The fox turns away.",
+        "ko": "여우는 돌아서요."
+      },
+      {
+        "idx": 10,
+        "text": "\"Those grapes are probably sour,\" he says.",
+        "ko": "여우가 말해요. \"저 포도는 아마 시겠지.\""
+      },
+      {
+        "idx": 11,
+        "text": "He does not really know.",
+        "ko": "사실 여우는 알지 못해요."
+      },
+      {
+        "idx": 12,
+        "text": "Be honest when things do not go your way.",
+        "ko": "일이 뜻대로 되지 않아도 솔직해야 해요."
+      }
+    ],
+    "artIndex": 8
+  },
+  {
+    "id": "dog-reflection",
+    "title": "The Dog and His Reflection",
+    "koreanTitle": "개와 물속의 그림자",
+    "sentences": [
+      {
+        "idx": 1,
+        "text": "A dog has a piece of bread.",
+        "ko": "개에게 빵 한 조각이 있어요."
+      },
+      {
+        "idx": 2,
+        "text": "He walks across a bridge.",
+        "ko": "개는 다리를 건너요."
+      },
+      {
+        "idx": 3,
+        "text": "He looks down at the water.",
+        "ko": "개가 물을 내려다봐요."
+      },
+      {
+        "idx": 4,
+        "text": "He sees another dog with bread.",
+        "ko": "개는 빵을 가진 다른 개를 봐요."
+      },
+      {
+        "idx": 5,
+        "text": "It is his own reflection.",
+        "ko": "그것은 바로 자신의 모습이에요."
+      },
+      {
+        "idx": 6,
+        "text": "He wants that bread, too.",
+        "ko": "개는 그 빵도 갖고 싶어 해요."
+      },
+      {
+        "idx": 7,
+        "text": "He opens his mouth.",
+        "ko": "개가 입을 벌려요."
+      },
+      {
+        "idx": 8,
+        "text": "His bread falls into the water.",
+        "ko": "빵이 물에 떨어져요."
+      },
+      {
+        "idx": 9,
+        "text": "The river carries the bread away.",
+        "ko": "강물이 빵을 떠내려 보내요."
+      },
+      {
+        "idx": 10,
+        "text": "Now the dog has nothing.",
+        "ko": "이제 개에게는 아무것도 없어요."
+      },
+      {
+        "idx": 11,
+        "text": "He walks home without his bread.",
+        "ko": "개는 빵 없이 집으로 걸어가요."
+      },
+      {
+        "idx": 12,
+        "text": "Be thankful for what you have.",
+        "ko": "가진 것에 감사하세요."
+      }
+    ],
+    "artIndex": 9
+  },
+  {
+    "id": "stone-soup",
+    "title": "Stone Soup",
+    "koreanTitle": "돌멩이 수프",
+    "sentences": [
+      {
+        "idx": 1,
+        "text": "A traveler comes to a village.",
+        "ko": "여행자가 마을에 와요."
+      },
+      {
+        "idx": 2,
+        "text": "He is hungry, but he has no food.",
+        "ko": "그는 배가 고프지만 음식이 없어요."
+      },
+      {
+        "idx": 3,
+        "text": "He puts a pot of water on a fire.",
+        "ko": "그는 물이 담긴 냄비를 불 위에 올려요."
+      },
+      {
+        "idx": 4,
+        "text": "He drops a clean stone into the pot.",
+        "ko": "그는 냄비에 깨끗한 돌을 넣어요."
+      },
+      {
+        "idx": 5,
+        "text": "\"I can make stone soup!\" he says.",
+        "ko": "그가 말해요. \"돌멩이 수프를 만들 수 있어요!\""
+      },
+      {
+        "idx": 6,
+        "text": "The people come to see.",
+        "ko": "사람들이 보러 와요."
+      },
+      {
+        "idx": 7,
+        "text": "A girl adds a carrot.",
+        "ko": "소녀가 당근을 넣어요."
+      },
+      {
+        "idx": 8,
+        "text": "A boy brings some potatoes.",
+        "ko": "소년이 감자를 가져와요."
+      },
+      {
+        "idx": 9,
+        "text": "Other people add more vegetables.",
+        "ko": "다른 사람들도 채소를 더 넣어요."
+      },
+      {
+        "idx": 10,
+        "text": "Soon the soup smells delicious.",
+        "ko": "곧 수프에서 맛있는 냄새가 나요."
+      },
+      {
+        "idx": 11,
+        "text": "Everyone shares the soup.",
+        "ko": "모두가 수프를 나누어 먹어요."
+      },
+      {
+        "idx": 12,
+        "text": "When we share, we all have more.",
+        "ko": "나누면 우리 모두 더 많이 누릴 수 있어요."
+      }
+    ],
+    "artIndex": 10
+  },
+  {
+    "id": "three-bulls",
+    "title": "The Lion and the Three Bulls",
+    "koreanTitle": "사자와 황소 세 마리",
+    "sentences": [
+      {
+        "idx": 1,
+        "text": "Three bulls live in a field.",
+        "ko": "황소 세 마리가 들판에 살아요."
+      },
+      {
+        "idx": 2,
+        "text": "They are good friends.",
+        "ko": "그들은 좋은 친구예요."
+      },
+      {
+        "idx": 3,
+        "text": "A lion watches them from a hill.",
+        "ko": "사자가 언덕에서 그들을 지켜봐요."
+      },
+      {
+        "idx": 4,
+        "text": "The bulls stand close together.",
+        "ko": "황소들은 서로 가까이 서 있어요."
+      },
+      {
+        "idx": 5,
+        "text": "The lion cannot get near them.",
+        "ko": "사자는 그들에게 가까이 갈 수 없어요."
+      },
+      {
+        "idx": 6,
+        "text": "He tells each bull a different lie.",
+        "ko": "사자는 황소마다 다른 거짓말을 해요."
+      },
+      {
+        "idx": 7,
+        "text": "The bulls start to argue.",
+        "ko": "황소들이 말다툼을 시작해요."
+      },
+      {
+        "idx": 8,
+        "text": "They move to different places.",
+        "ko": "그들은 서로 다른 곳으로 가요."
+      },
+      {
+        "idx": 9,
+        "text": "Now the lion can get close.",
+        "ko": "이제 사자가 가까이 갈 수 있어요."
+      },
+      {
+        "idx": 10,
+        "text": "The bulls see the danger.",
+        "ko": "황소들이 위험을 알아차려요."
+      },
+      {
+        "idx": 11,
+        "text": "They stand together again, and the lion leaves.",
+        "ko": "그들이 다시 함께 서자 사자가 떠나요."
+      },
+      {
+        "idx": 12,
+        "text": "Friends are stronger when they work together.",
+        "ko": "친구들은 함께 힘을 모을 때 더 강해요."
+      }
+    ],
+    "artIndex": 11
+  }
+]

@@ -1,0 +1,29 @@
+name: iOS build
+on:
+  push:
+    branches: [ios]
+    paths:
+      - 'ios/**'
+      - '.github/workflows/ios-build.yml'
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate data
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path('ios/JaneEnglish')
+          stories = json.loads((root / 'Stories.json').read_text())
+          assert len(stories) == 12
+          assert len({s['id'] for s in stories}) == 12
+          assert sorted(s['artIndex'] for s in stories) == list(range(12))
+          assert all(s['sentences'] and all(x['text'] and x['ko'] for x in s['sentences']) for s in stories)
+          assert (root / 'StoryCovers.png').exists()
+          assert (root / 'StoryIllustrations.png').exists()
+          PY
+      - name: Build for iOS Simulator
+        run: xcodebuild -project ios/JaneEnglish.xcodeproj -scheme JaneEnglish -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
