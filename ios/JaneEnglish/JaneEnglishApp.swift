@@ -186,10 +186,11 @@ struct JaneEnglishApp: App {
 struct LibraryView: View {
     @State private var stories: [Story] = []
     @State private var loadError = false
+    @State private var path: [String] = []
     @State private var showSettings = false
     private let columns = [GridItem(.adaptive(minimum: 160, maximum: 300), spacing: 16)]
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
                     VStack(alignment: .leading, spacing: 6) {
@@ -219,8 +220,18 @@ struct LibraryView: View {
                 if let story = stories.first(where: { $0.id == id }) { ReaderView(story: story) }
             }
             .task {
-                do { stories = try StoryLibrary.load() }
-                catch { loadError = true }
+                do {
+                    stories = try StoryLibrary.load()
+                    #if DEBUG
+                    if ProcessInfo.processInfo.arguments.contains("--preview-reader"),
+                       stories.contains(where: { $0.id == "aesop_03" }) {
+                        path = ["aesop_03"]
+                    }
+                    if ProcessInfo.processInfo.arguments.contains("--preview-settings") {
+                        showSettings = true
+                    }
+                    #endif
+                } catch { loadError = true }
             }
         }
     }
@@ -282,6 +293,14 @@ struct SettingsView: View {
                     Text("문장 사이 간격"); Spacer(); Text("\(interval, specifier: "%.1f")초").foregroundStyle(.secondary)
                 }
                 Slider(value: $interval, in: 0...6, step: 0.1)
+            }
+            Section("개인정보 보호") {
+                Text("Jane English는 계정, 광고, 추적 및 분석 기능을 사용하지 않습니다. 동화는 앱에 포함되어 있으며 음성은 Apple의 기기 내 음성 합성 기능을 이용합니다. 글자 크기와 음성 등의 설정은 기기에만 저장됩니다. 앱을 삭제하면 저장된 설정도 삭제됩니다.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                Text("Jane English · Martin Studio")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
             }
         }
         .navigationTitle("설정")
