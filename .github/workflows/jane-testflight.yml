@@ -1,0 +1,72 @@
+name: Publish Jane English to TestFlight
+on:
+  workflow_dispatch:
+    inputs:
+      internal_only:
+        description: "Internal testing only (unchecked builds can also be submitted for App Store review)"
+        type: boolean
+        required: true
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: jane-english-release
+  cancel-in-progress: false
+jobs:
+  archive-upload:
+    if: github.ref_name == 'main'
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ios
+          persist-credentials: false
+      - name: Check credentials are configured
+        env:
+          APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+        run: |
+          : "${APPLE_TEAM_ID:?Set APPLE_TEAM_ID as an Actions repository variable}"
+          : "${ASC_KEY_ID:?Set ASC_KEY_ID as an Actions repository secret}"
+          : "${ASC_ISSUER_ID:?Set ASC_ISSUER_ID as an Actions repository secret}"
+          : "${ASC_PRIVATE_KEY:?Set ASC_PRIVATE_KEY as an Actions repository secret}"
+      - name: Archive app and validate privacy manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcodebuild -version
+          xcodebuild -project ios/JaneEnglish.xcodeproj -scheme JaneEnglish -configuration Release -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/JaneEnglish.xcarchive" CODE_SIGNING_ALLOWED=NO CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" archive
+          app="$RUNNER_TEMP/JaneEnglish.xcarchive/Products/Applications/JaneEnglish.app"
+          test -f "$app/PrivacyInfo.xcprivacy"
+          test "$(plutil -extract CFBundleIdentifier raw "$app/Info.plist")" = com.martinstudio.janeenglish
+          test "$(plutil -extract CFBundleVersion raw "$app/Info.plist")" = "$GITHUB_RUN_NUMBER"
+      - name: Sign and upload
+        env:
+          APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+          INTERNAL_ONLY: ${{ inputs.internal_only }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          signing_dir="$(mktemp -d "$RUNNER_TEMP/jane-signing.XXXXXX")"
+          trap 'rm -f "$signing_dir/AuthKey.p8" "$signing_dir/ExportOptions.plist"; rmdir "$signing_dir"' EXIT
+          key_path="$signing_dir/AuthKey.p8"
+          printf '%s\n' "$ASC_PRIVATE_KEY" > "$key_path"
+          unset ASC_PRIVATE_KEY
+          options="$signing_dir/ExportOptions.plist"
+          plutil -create xml1 "$options"
+          plutil -insert method -string app-store-connect "$options"
+          plutil -insert destination -string upload "$options"
+          plutil -insert signingStyle -string automatic "$options"
+          plutil -insert teamID -string "$APPLE_TEAM_ID" "$options"
+          plutil -insert manageAppVersionAndBuildNumber -bool NO "$options"
+          if [[ "$INTERNAL_ONLY" == "true" ]]; then
+            plutil -insert testFlightInternalTestingOnly -bool YES "$options"
+          fi
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/JaneEnglish.xcarchive" -exportOptionsPlist "$options" -exportPath "$RUNNER_TEMP/jane-export" -allowProvisioningUpdates -authenticationKeyPath "$key_path" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID"
