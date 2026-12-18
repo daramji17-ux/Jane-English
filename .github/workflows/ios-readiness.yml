@@ -56,7 +56,7 @@ jobs:
             xcrun simctl shutdown "$device"
             xcrun simctl delete "$device"
           }
-          capture com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro-Max iphone
+          capture com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro iphone
           ipad_type="$(xcrun simctl list devicetypes -j | python3 -c 'import json,sys; d=json.load(sys.stdin)["devicetypes"]; print(next((x["identifier"] for x in d if x["name"].startswith("iPad Pro 13-inch")), next(x["identifier"] for x in d if "iPad Pro" in x["name"] and "13" in x["name"])))')"
           capture "$ipad_type" ipad
       - uses: actions/upload-artifact@v4
