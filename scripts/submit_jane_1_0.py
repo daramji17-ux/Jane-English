@@ -162,7 +162,7 @@ for device, name, size, blob, ref, specs, group in resolved:
         patch("appAssetLibraryImages", aid, {"uploaded":True})
     for _ in range(60):
         attrs = get(f"appAssetLibraryImages/{aid}")["attributes"]
-        if attrs["state"] in ("PREPARE_FOR_SUBMISSION","APPROVED"): break
+        if attrs["state"] in ("PREPARE_FOR_SUBMISSION","READY_FOR_REVIEW","APPROVED"): break
         assert attrs["state"] != "FAILED", f"{name}: Apple processing failed"
         time.sleep(5)
     else: raise RuntimeError(f"{name}: Apple image processing timeout")
@@ -175,9 +175,19 @@ for device, name, size, blob, ref, specs, group in resolved:
 
 for device in LAYOUTS:
     group = next(x[-1] for x in resolved if x[0]==device)
-    places = list_placements(group)
-    assert len(places) == 3, f"{device}: expected three placements"
-    assert all(p["attributes"]["state"] in ("PARENT_PREPARE_FOR_SUBMISSION","PARENT_READY_FOR_REVIEW","PARENT_APPROVED") for p in places), f"{device}: placement still processing"
+    for attempt in range(60):
+        places = list_placements(group)
+        assert len(places) == 3, f"{device}: expected three placements"
+        statuses = [p["attributes"]["state"] for p in places]
+        if attempt == 0 or attempt % 6 == 0:
+            print(f"{device} placement states: {statuses}", flush=True)
+        assert "FAILED" not in statuses, f"{device}: placement failed"
+        if all(s in ("PARENT_PREPARE_FOR_SUBMISSION","PARENT_READY_FOR_REVIEW","PARENT_APPROVED") for s in statuses):
+            break
+        assert all(s == "ASSET_PROCESSING" or s.startswith("PARENT_") for s in statuses), f"Unexpected placement states: {statuses}"
+        time.sleep(5)
+    else:
+        raise RuntimeError(f"{device}: placement processing timed out: {statuses}")
 print("Verified all six screenshot placements.", flush=True)
 
 # Submit only the existing, approved build and Korean listing. Never submit other items.
