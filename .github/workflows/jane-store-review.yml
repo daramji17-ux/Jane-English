@@ -1,0 +1,86 @@
+name: Prepare and submit Jane English 1.0
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/jane-store-review.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: jane-english-store-review-1-0
+  cancel-in-progress: false
+jobs:
+  screenshots:
+    if: github.ref_name == 'main'
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 7701e7b953ded0a6f1eaee94dd51d593c44c0ad9
+          persist-credentials: false
+      - name: Capture six authentic app screens on iPhone and iPad
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcodebuild -version
+          xcrun simctl list devices available
+          xcodebuild -project ios/JaneEnglish.xcodeproj -scheme JaneEnglish -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/jane-simulator" CODE_SIGNING_ALLOWED=NO build
+          app="$RUNNER_TEMP/jane-simulator/Build/Products/Debug-iphonesimulator/JaneEnglish.app"
+          bundle=com.martinstudio.janeenglish
+          test -f "$app/Stories.json"
+          mkdir -p store-screenshots
+          capture() {
+            local device="$1" label="$2"
+            xcrun simctl boot "$device" || true
+            xcrun simctl bootstatus "$device" -b
+            xcrun simctl status_bar "$device" override --time '9:41' --dataNetwork wifi --wifiMode active --wifiBars 3 --batteryState unplugged --batteryLevel 100
+            xcrun simctl install "$device" "$app"
+            xcrun simctl launch "$device" "$bundle"
+            sleep 6
+            xcrun simctl io "$device" screenshot "store-screenshots/$label-01-library.png"
+            xcrun simctl terminate "$device" "$bundle"
+            xcrun simctl launch "$device" "$bundle" --preview-reader
+            sleep 6
+            xcrun simctl io "$device" screenshot "store-screenshots/$label-02-reader.png"
+            xcrun simctl terminate "$device" "$bundle"
+            xcrun simctl launch "$device" "$bundle" --preview-settings
+            sleep 6
+            xcrun simctl io "$device" screenshot "store-screenshots/$label-03-settings.png"
+            xcrun simctl shutdown "$device"
+          }
+          select_device() {
+            xcrun simctl list devices available -j | python3 -c 'import json, sys; all_devices=[d for devices in json.load(sys.stdin)["devices"].values() for d in devices if d.get("isAvailable",True)]; selected=[d for d in all_devices if (d["name"] in ("iPhone 17 Pro","iPhone 16 Pro","iPhone 15 Pro") if sys.argv[1]=="iphone" else ("iPad Pro" in d["name"] and "13" in d["name"]))]; assert selected, "Required simulator not preinstalled"; print(selected[-1]["udid"])' "$1"
+          }
+          capture "$(select_device iphone)" iphone
+          capture "$(select_device ipad)" ipad
+          sips -g pixelWidth -g pixelHeight store-screenshots/*.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jane-store-screenshots
+          path: store-screenshots/
+          if-no-files-found: error
+  submit:
+    needs: screenshots
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: jane-store-screenshots
+          path: store-screenshots
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install API and image validation dependencies
+        run: python -m pip install 'PyJWT[crypto]>=2.10,<3' 'requests>=2.32,<3' 'Pillow>=11,<13'
+      - name: Validate screenshots, upload to App Store Connect, and submit existing build
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+        run: python scripts/submit_jane_1_0.py
