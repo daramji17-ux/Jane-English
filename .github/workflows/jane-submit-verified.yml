@@ -1,0 +1,40 @@
+name: Submit verified Jane English 1.0 screenshots
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/jane-submit-verified.yml'
+      - 'scripts/submit_jane_1_0.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: jane-english-store-review-1-0
+  cancel-in-progress: false
+jobs:
+  submit:
+    if: github.ref_name == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: jane-store-screenshots
+          path: store-screenshots
+          github-token: ${{ github.token }}
+          run-id: 50386776606
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install API and image validation dependencies
+        run: python -m pip install 'PyJWT[crypto]>=2.10,<3' 'requests>=2.32,<3' 'Pillow>=11,<13'
+      - name: Validate screenshots, upload to App Store Connect and submit existing build
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+        run: python scripts/submit_jane_1_0.py
