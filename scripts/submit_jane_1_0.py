@@ -113,8 +113,15 @@ def spec_and_group(device, size):
         d = displays[groups[g]["displayClassId"]]
         if device == "iphone" and d["deviceFamily"] == "IPHONE" and "DYNAMIC_ISLAND" in g and "MEDIUM" in g:
             candidates.append(g)
-        if device == "ipad" and d["deviceFamily"] == "IPAD" and any(str(x).startswith("13") for x in d.get("screenDimensions", [])):
+        if device == "ipad" and ("IPAD" in g.upper() or "IPAD" in d.get("deviceFamily", "").upper()):
             candidates.append(g)
+    # Apple accepts 2064x2752 only for the 13-inch iPad group; the display
+    # catalog can call that group 12.9-inch or report its screen size differently.
+    if device == "ipad" and len(candidates) > 1:
+        preferred = [g for g in candidates if any(marker in g.upper() for marker in ("13_INCH", "13INCH", "13_PROFILE", "12_9", "12.9", "LARGE"))]
+        if len(preferred) == 1:
+            candidates = preferred
+    print(f"{device} {w}x{h} matches {candidates}; exact compatible groups: {[g for g, s in mapping.items() if g in allowed and specs.intersection(s)]}", flush=True)
     g = only(candidates, f"{device} placement group")
     return specs.intersection(mapping[g]), g
 
