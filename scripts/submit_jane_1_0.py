@@ -182,9 +182,9 @@ for device in LAYOUTS:
         if attempt == 0 or attempt % 6 == 0:
             print(f"{device} placement states: {statuses}", flush=True)
         assert "FAILED" not in statuses, f"{device}: placement failed"
-        if all(s in ("PARENT_PREPARE_FOR_SUBMISSION","PARENT_READY_FOR_REVIEW","PARENT_APPROVED") for s in statuses):
+        if all(s in ("ACTIVE","PARENT_PREPARE_FOR_SUBMISSION","PARENT_READY_FOR_REVIEW","PARENT_APPROVED") for s in statuses):
             break
-        assert all(s == "ASSET_PROCESSING" or s.startswith("PARENT_") for s in statuses), f"Unexpected placement states: {statuses}"
+        assert all(s in ("ACTIVE", "ASSET_PROCESSING") or s.startswith("PARENT_") for s in statuses), f"Unexpected placement states: {statuses}"
         time.sleep(5)
     else:
         raise RuntimeError(f"{device}: placement processing timed out: {statuses}")
